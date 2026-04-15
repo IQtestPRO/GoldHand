@@ -1,0 +1,20 @@
+{
+  "name": "gold-hand-platform",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "web:build": "npm --prefix apps/web run build",
+    "web:start": "npm --prefix apps/web run start:standalone",
+    "lint": "turbo lint",
+    "format": "turbo format"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.12"
+  }
+}

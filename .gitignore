@@ -1,0 +1,16 @@
+node_modules
+.turbo
+.next
+dist
+coverage
+.venv
+__pycache__
+.pytest_cache
+.mypy_cache
+.DS_Store
+*.pyc
+.env
+.env.local
+apps/api/.venv
+apps/web/.next
+.runtime

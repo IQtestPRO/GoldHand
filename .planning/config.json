@@ -1,0 +1,19 @@
+{
+  "mode": "yolo",
+  "granularity": "standard",
+  "parallelization": true,
+  "commit_docs": false,
+  "model_profile": "inherit",
+  "workflow": {
+    "research": true,
+    "plan_check": true,
+    "verifier": true,
+    "nyquist_validation": true,
+    "auto_advance": false
+  },
+  "project": {
+    "name": "Gold Hand",
+    "type": "brownfield",
+    "summary": "Plataforma premium de AI trading com ouro ao vivo, Binance Spot Demo, ambiente REAL protegido e UX em pt-BR."
+  }
+}

@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #05070b;
+  --foreground: #f5f7fb;
+  --muted: #99a4b5;
+  --line: rgba(255, 255, 255, 0.08);
+  --card: rgba(12, 15, 21, 0.9);
+  --gold: #f5c96a;
+  --gold-soft: rgba(245, 201, 106, 0.14);
+  --demo: #5ed0b1;
+  --real: #ff7b72;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(245, 201, 106, 0.08), transparent 24%),
+    radial-gradient(circle at 82% 12%, rgba(94, 208, 177, 0.05), transparent 20%),
+    linear-gradient(180deg, #0b1016 0%, #070a10 42%, #05070b 100%);
+  color: var(--foreground);
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 22%),
+    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.035), transparent 32%);
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 118px, 118px 100%;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 88%);
+}
+
+::selection {
+  background: rgba(245, 201, 106, 0.26);
+  color: white;
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/10 bg-white/[0.03] shadow-glow backdrop-blur-xl;
+  }
+
+  .section-shell {
+    @apply glass-panel rounded-[28px];
+    background: linear-gradient(180deg, rgba(13, 17, 23, 0.92) 0%, rgba(8, 11, 17, 0.9) 100%);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium uppercase tracking-[0.24em];
+  }
+
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.12) 50%,
+      transparent 100%
+    );
+  }
+
+  .soft-ring {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 80px rgba(0, 0, 0, 0.32);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
